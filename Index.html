@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+  <title>EcoSort — Segregate Smart. Live Green.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== ANIMATED LEAF BACKGROUND ===== -->
+<div id="leaf-bg">
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle"></div>
+</div>
+
+<!-- ===== MOBILE DRAWER ===== -->
+<div class="overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawer">
+  <button class="close-drawer" id="closeDrawer">&times;</button>
+  <a href="#" data-page="home"><i class="fas fa-home"></i> Home</a>
+  <a href="#" data-page="guide"><i class="fas fa-recycle"></i> Waste Guide</a>
+  <a href="#" data-page="rewards"><i class="fas fa-star"></i> Rewards</a>
+  <a href="#" data-page="scanner"><i class="fas fa-camera"></i> AI Scanner</a>
+  <a href="#" data-page="bins"><i class="fas fa-map-pin"></i> Find Bins</a>
+  <a href="#" data-page="auth"><i class="fas fa-user"></i> Login / Sign Up</a>
+  <div style="margin-top:20px; border-top:1px solid #eee; padding-top:16px;">
+    <button class="lang-selector" style="background:none;border:none;font-size:1rem;cursor:pointer;width:100%;text-align:left;font-weight:700;color:#1A1A1A;"><i class="fas fa-globe"></i> English ▼</button>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container header-inner">
+    <div class="logo" onclick="navigateTo('home')"><i class="fas fa-leaf"></i> EcoSort</div>
+    <nav class="nav-desktop" id="mainNav">
+      <a href="#" data-page="home" class="active">Home</a>
+      <a href="#" data-page="guide">Waste Guide</a>
+      <a href="#" data-page="rewards">Rewards</a>
+      <a href="#" data-page="scanner">AI Scanner</a>
+      <a href="#" data-page="bins">Find Bins</a>
+      <button class="lang-selector"><i class="fas fa-globe"></i> EN ▼</button>
+      <button class="btn-login" id="loginBtn"><i class="fas fa-user"></i> Login</button>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main id="app">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-leaf"></i> Small Steps. Big Impact.</div>
+          <h1>Segregate Smart.<br><span class="highlight">Live Green.</span></h1>
+          <p>Learn how to sort your waste correctly, make smarter choices, and help build a cleaner, greener future — one item at a time.</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn" onclick="navigateTo('guide')"><i class="fas fa-book-open"></i> Start the Waste Guide</a>
+            <a href="#" class="btn btn-outline" onclick="navigateTo('scanner')"><i class="fas fa-camera"></i> Try AI Detection</a>
+          </div>
+          <div class="stats">
+            <div class="stat-card"><span class="number" data-count="12450">0</span><span class="label">Items Sorted</span></div>
+            <div class="stat-card"><span class="number" data-count="3200">0</span><span class="label">Eco Users</span></div>
+            <div class="stat-card"><span class="number" data-count="85">0</span><span class="label">Tons Diverted</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-illustration">
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="160" fill="#95D5B2" opacity="0.15"/>
+              <circle cx="200" cy="200" r="120" fill="#40916C" opacity="0.08"/>
+              <rect x="140" y="220" width="120" height="140" rx="16" fill="#1B4332" opacity="0.9"/>
+              <rect x="155" y="235" width="90" height="110" rx="8" fill="#2d5a44"/>
+              <path d="M200 180 L220 220 L180 220 L200 180Z" fill="#95D5B2"/>
+              <circle cx="200" cy="220" r="8" fill="#95D5B2"/>
+              <circle cx="160" cy="280" r="6" fill="#95D5B2" opacity="0.6"/>
+              <circle cx="240" cy="280" r="6" fill="#95D5B2" opacity="0.6"/>
+              <circle cx="200" cy="320" r="4" fill="#95D5B2" opacity="0.4"/>
+              <text x="160" y="350" font-size="12" fill="#95D5B2" font-weight="700">RECYCLE</text>
+              <path d="M80 180 C60 140 100 100 140 120 C160 100 200 110 210 140" stroke="#40916C" stroke-width="3" fill="none" opacity="0.3"/>
+              <path d="M280 160 C300 120 260 80 220 100" stroke="#40916C" stroke-width="3" fill="none" opacity="0.3"/>
+              <circle cx="70" cy="300" r="12" fill="#95D5B2" opacity="0.2"/>
+              <circle cx="320" cy="280" r="16" fill="#95D5B2" opacity="0.15"/>
+              <text x="180" y="120" font-size="28" fill="#40916C" font-weight="900">♻</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:20px 0 60px;">
+      <h2 class="section-title reveal">How EcoSort Works</h2>
+      <p class="section-sub reveal">Making waste segregation simple, one step at a time.</p>
+      <div class="grid-4">
+        <div class="card text-center reveal"><i class="fas fa-book" style="font-size:2.8rem;color:#40916C;display:block;margin-bottom:12px;"></i><h4>Learn</h4><p>Understand different types of waste and how to identify them.</p></div>
+        <div class="card text-center reveal"><i class="fas fa-camera" style="font-size:2.8rem;color:#40916C;display:block;margin-bottom:12px;"></i><h4>Scan &amp; Detect</h4><p>Use our AI Scanner to identify waste and discover the correct category.</p></div>
+        <div class="card text-center reveal"><i class="fas fa-recycle" style="font-size:2.8rem;color:#40916C;display:block;margin-bottom:12px;"></i><h4>Sort</h4><p>Put each item into the correct waste bin and dispose of it responsibly.</p></div>
+        <div class="card text-center reveal"><i class="fas fa-trophy" style="font-size:2.8rem;color:#40916C;display:block;margin-bottom:12px;"></i><h4>Earn Rewards</h4><p>Collect EcoPoints, unlock badges, and become an Eco Champion.</p></div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:40px 0;background:rgba(149,213,178,0.06);border-radius:40px;margin-bottom:40px;">
+      <h2 class="section-title reveal">Know Your Waste</h2>
+      <p class="section-sub reveal">Not all waste belongs in the same bin. Learn where every item goes.</p>
+      <div class="grid-5">
+        <div class="card category-card reveal" style="--cat-color:#2e7d32;" onclick="navigateTo('guide')"><span class="icon">🍌</span><h4>Wet Waste</h4><p>Food scraps, fruit peels, and other biodegradable waste.</p></div>
+        <div class="card category-card reveal" style="--cat-color:#1976d2;" onclick="navigateTo('guide')"><span class="icon">📦</span><h4>Dry Waste</h4><p>Paper, cardboard, plastic, and other recyclable materials.</p></div>
+        <div class="card category-card reveal" style="--cat-color:#b71c1c;" onclick="navigateTo('guide')"><span class="icon">⚠️</span><h4>Hazardous</h4><p>Chemicals, batteries, paints, and other harmful materials.</p></div>
+        <div class="card category-card reveal" style="--cat-color:#424242;" onclick="navigateTo('guide')"><span class="icon">📱</span><h4>E-Waste</h4><p>Old electronics, phones, chargers, and electronic components.</p></div>
+        <div class="card category-card reveal" style="--cat-color:#00897b;" onclick="navigateTo('guide')"><span class="icon">♻️</span><h4>Recyclables</h4><p>Materials that can be processed and reused to create new products.</p></div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:40px 0;">
+      <div class="impact-split">
+        <div class="reveal">
+          <div style="background:rgba(149,213,178,0.15);border-radius:40px;padding:40px;text-align:center;">
+            <i class="fas fa-globe-americas" style="font-size:5rem;color:#40916C;"></i>
+            <div style="display:flex;gap:20px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+              <span style="font-size:2.5rem;">🌱</span><span style="font-size:2.5rem;">♻️</span><span style="font-size:2.5rem;">🌿</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h2 style="font-size:2.4rem;color:#0a1a12;">Your Small Action Creates a Big Impact.</h2>
+          <p style="font-size:1.1rem;color:#2d5a44;margin:16px 0;">When we segregate waste correctly, more materials can be recycled, less waste reaches landfills, and our communities become cleaner and healthier.</p>
+          <ul class="impact-points">
+            <li><i class="fas fa-check-circle"></i> Reduce landfill waste</li>
+            <li><i class="fas fa-check-circle"></i> Increase recycling</li>
+            <li><i class="fas fa-check-circle"></i> Build a cleaner future</li>
+          </ul>
+          <a href="#" class="btn" onclick="navigateTo('guide')"><i class="fas fa-arrow-right"></i> Explore the Waste Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:40px 0;">
+      <h2 class="section-title reveal">Together, We Can Make a Difference</h2>
+      <p class="section-sub reveal">Hear from our community of Eco Champions.</p>
+      <div class="grid-3">
+        <div class="card testimonial-card reveal">
+          <div class="avatar"><i class="fas fa-user"></i></div>
+          <blockquote>"EcoSort made waste segregation so easy to understand. Now my family knows exactly which bin to use."</blockquote>
+          <div class="author">— Aarav, EcoSort User</div>
+        </div>
+        <div class="card testimonial-card reveal">
+          <div class="avatar"><i class="fas fa-user"></i></div>
+          <blockquote>"The AI Scanner is a fun way to learn about different types of waste."</blockquote>
+          <div class="author">— Priya, Eco Champion</div>
+        </div>
+        <div class="card testimonial-card reveal">
+          <div class="avatar"><i class="fas fa-user"></i></div>
+          <blockquote>"Small changes in our daily habits can create a much bigger environmental impact."</blockquote>
+          <div class="author">— Rahul, Green Warrior</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:20px 0 60px;">
+      <div class="cta-banner reveal">
+        <h2>Ready to Make a Difference?</h2>
+        <p>Start your journey toward smarter waste segregation today.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+          <a href="#" class="btn" onclick="navigateTo('guide')"><i class="fas fa-book-open"></i> Explore Waste Guide</a>
+          <a href="#" class="btn btn-outline" style="border-color:white;color:white;" onclick="navigateTo('scanner')"><i class="fas fa-camera"></i> Scan Your Waste</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GUIDE PAGE -->
+  <div class="page" id="page-guide">
+    <div class="container">
+      <div class="page-header"><h1>Complete Waste Segregation Guide</h1><input placeholder="Search an item, e.g., 'battery', 'banana peel'..." style="padding:14px 24px;border-radius:60px;border:1px solid rgba(27,67,50,0.12);width:80%;max-width:500px;margin-top:12px;background:rgba(255,255,255,0.8);backdrop-filter:blur(4px);font-size:1rem;color:#1A1A1A;font-weight:500;" id="searchInput"></div>
+      <div class="filter-chips">
+        <span class="chip active" data-filter="all">All</span>
+        <span class="chip" data-filter="wet">Wet</span>
+        <span class="chip" data-filter="dry">Dry</span>
+        <span class="chip" data-filter="hazardous">Hazardous</span>
+        <span class="chip" data-filter="ewaste">E-Waste</span>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin:12px 0;font-weight:700;color:#1A1A1A;">
+        <span><span class="bin-color" style="background:#2e7d32;"></span> Wet</span>
+        <span><span class="bin-color" style="background:#1976d2;"></span> Dry</span>
+        <span><span class="bin-color" style="background:#b71c1c;"></span> Hazardous</span>
+        <span><span class="bin-color" style="background:#424242;"></span> E-Waste</span>
+      </div>
+      <div class="item-grid" id="guideGrid">
+        <div class="item-card" data-cat="wet"><i class="fas fa-apple-alt"></i> Banana peel <span class="bin-color" style="background:#2e7d32;"></span> Green <br><small style="font-weight:400;">Compost</small></div>
+        <div class="item-card" data-cat="dry"><i class="fas fa-newspaper"></i> Paper <span class="bin-color" style="background:#1976d2;"></span> Blue <br><small style="font-weight:400;">Recycle</small></div>
+        <div class="item-card" data-cat="hazardous"><i class="fas fa-battery-full"></i> Battery <span class="bin-color" style="background:#b71c1c;"></span> Red <br><small style="font-weight:400;">Special disposal</small></div>
+        <div class="item-card" data-cat="ewaste"><i class="fas fa-laptop"></i> Laptop <span class="bin-color" style="background:#424242;"></span> Black <br><small style="font-weight:400;">E-waste center</small></div>
+        <div class="item-card" data-cat="wet"><i class="fas fa-carrot"></i> Veg scraps <span class="bin-color" style="background:#2e7d32;"></span> Green <br><small style="font-weight:400;">Compost</small></div>
+        <div class="item-card" data-cat="dry"><i class="fas fa-box"></i> Cardboard <span class="bin-color" style="background:#1976d2;"></span> Blue <br><small style="font-weight:400;">Recycle</small></div>
+        <div class="item-card" data-cat="hazardous"><i class="fas fa-flask"></i> Paint <span class="bin-color" style="background:#b71c1c;"></span> Red <br><small style="font-weight:400;">Hazardous waste</small></div>
+        <div class="item-card" data-cat="ewaste"><i class="fas fa-mobile-alt"></i> Phone <span class="bin-color" style="background:#424242;"></span> Black <br><small style="font-weight:400;">E-waste</small></div>
+        <div class="item-card" data-cat="wet"><i class="fas fa-seedling"></i> Garden waste <span class="bin-color" style="background:#2e7d32;"></span> Green <br><small style="font-weight:400;">Compost</small></div>
+        <div class="item-card" data-cat="dry"><i class="fas fa-glass-martini"></i> Glass bottle <span class="bin-color" style="background:#1976d2;"></span> Blue <br><small style="font-weight:400;">Recycle</small></div>
+        <div class="item-card" data-cat="hazardous"><i class="fas fa-skull"></i> Pesticides <span class="bin-color" style="background:#b71c1c;"></span> Red <br><small style="font-weight:400;">Hazardous</small></div>
+        <div class="item-card" data-cat="ewaste"><i class="fas fa-tv"></i> TV <span class="bin-color" style="background:#424242;"></span> Black <br><small style="font-weight:400;">E-waste</small></div>
+        <div class="item-card" data-cat="wet"><i class="fas fa-coffee"></i> Coffee grounds <span class="bin-color" style="background:#2e7d32;"></span> Green <br><small style="font-weight:400;">Compost</small></div>
+        <div class="item-card" data-cat="dry"><i class="fas fa-cube"></i> Plastic bottle <span class="bin-color" style="background:#1976d2;"></span> Blue <br><small style="font-weight:400;">Recycle</small></div>
+        <div class="item-card" data-cat="hazardous"><i class="fas fa-oil-can"></i> Motor oil <span class="bin-color" style="background:#b71c1c;"></span> Red <br><small style="font-weight:400;">Hazardous</small></div>
+        <div class="item-card" data-cat="ewaste"><i class="fas fa-microchip"></i> Circuit board <span class="bin-color" style="background:#424242;"></span> Black <br><small style="font-weight:400;">E-waste</small></div>
+      </div>
+      <div style="margin-top:40px;"><h3 style="color:#0a1a12;">Common Mistakes</h3><div class="grid-3">
+        <div class="card" style="font-weight:600;"><i class="fas fa-times-circle" style="color:#b71c1c;"></i> Don't mix wet & dry</div>
+        <div class="card" style="font-weight:600;"><i class="fas fa-check-circle" style="color:#2e7d32;"></i> Do rinse recyclables</div>
+        <div class="card" style="font-weight:600;"><i class="fas fa-check-circle" style="color:#2e7d32;"></i> Do separate e-waste</div>
+      </div></div>
+      <button class="btn" style="margin-top:20px;" onclick="showToast('📄 Poster downloaded! (simulated)')"><i class="fas fa-download"></i> Download Segregation Chart</button>
+    </div>
+  </div>
+
+  <!-- REWARDS PAGE -->
+  <div class="page" id="page-rewards">
+    <div class="container">
+      <h1 style="color:#0a1a12;font-size:2.8rem;text-align:center;margin-bottom:40px;">Rewards</h1>
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center;margin-bottom:30px;">
+        <div><h3 style="color:#0a1a12;">Your EcoPoints</h3><span style="font-size:3rem;font-weight:900;color:#1B4332;">1,280</span><br><span style="font-weight:700;color:#1A1A1A;">Level: Eco Warrior</span></div>
+        <div class="progress-ring"><div class="inner">68%</div></div>
+      </div>
+      <div style="margin:30px 0;"><h4 style="color:#0a1a12;">How to earn</h4><div class="grid-3">
+        <div class="card" style="font-weight:600;"><i class="fas fa-camera" style="color:#40916C;"></i> Scan waste correctly +5</div>
+        <div class="card" style="font-weight:600;"><i class="fas fa-calendar-day" style="color:#40916C;"></i> Log daily segregation +10</div>
+        <div class="card" style="font-weight:600;"><i class="fas fa-user-plus" style="color:#40916C;"></i> Refer a friend +20</div>
+      </div></div>
+      <h3 style="color:#0a1a12;">Rewards catalog</h3><div class="grid-3">
+        <div class="card"><i class="fas fa-tree" style="font-size:2rem;color:#40916C;"></i><h4 style="color:#0a1a12;">Plant sapling</h4><p style="font-weight:600;">200 points</p><button class="btn" style="padding:6px 16px;font-size:0.8rem;" onclick="showToast('🌱 Sapling redeemed!')">Redeem</button></div>
+        <div class="card"><i class="fas fa-tag" style="font-size:2rem;color:#40916C;"></i><h4 style="color:#0a1a12;">10% coupon</h4><p style="font-weight:600;">350 points</p><button class="btn" style="padding:6px 16px;font-size:0.8rem;" onclick="showToast('🎫 Coupon redeemed!')">Redeem</button></div>
+        <div class="card"><i class="fas fa-tshirt" style="font-size:2rem;color:#40916C;"></i><h4 style="color:#0a1a12;">Eco merch</h4><p style="font-weight:600;">500 points</p><button class="btn" style="padding:6px 16px;font-size:0.8rem;" onclick="showToast('👕 Eco merch redeemed!')">Redeem</button></div>
+      </div>
+      <h3 style="margin-top:40px;color:#0a1a12;">Leaderboard</h3>
+      <div class="card"><div style="font-weight:700;">🥇 EcoRavi 2,400 pts</div><div style="font-weight:700;">🥈 GreenAnjali 1,900</div><div style="font-weight:700;">🥉 SortSam 1,650</div></div>
+      <div style="margin-top:30px;"><h4 style="color:#0a1a12;">Badges</h4><div class="badge-grid">
+        <span class="badge"><i class="fas fa-check-circle" style="color:#40916C;"></i> First Sort</span>
+        <span class="badge"><i class="fas fa-star" style="color:#40916C;"></i> 10 scans</span>
+        <span class="badge locked"><i class="fas fa-lock"></i> 50 scans</span>
+        <span class="badge"><i class="fas fa-trophy" style="color:#40916C;"></i> Eco Warrior</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- SCANNER PAGE -->
+  <div class="page" id="page-scanner">
+    <div class="container">
+      <h1 style="color:#0a1a12;font-size:2.8rem;text-align:center;margin-bottom:40px;">AI Waste Scanner</h1>
+      <div class="dropzone" id="dropzone">
+        <i class="fas fa-cloud-upload-alt" style="font-size:3rem;color:#40916C;"></i>
+        <p style="font-weight:600;">Drag & drop image or <button class="btn" style="padding:8px 20px;" id="cameraBtn"><i class="fas fa-camera"></i> Use Camera</button></p>
+      </div>
+      <div id="scanResult" style="margin-top:20px;display:none;" class="card">
+        <h3 style="color:#0a1a12;">Detected: <span id="detectedItem" style="color:#1B4332;">Plastic bottle</span></h3>
+        <p style="font-weight:600;">Confidence: 94% <span class="bin-color" style="background:#1976d2;"></span> Dry Recyclable</p>
+        <p style="font-weight:600;">Disposal: Rinse and recycle.</p>
+        <button class="btn" onclick="showToast('⭐ +10 EcoPoints earned!')"><i class="fas fa-star"></i> Claim +10 EcoPoints</button>
+      </div>
+      <div style="margin-top:30px;"><h4 style="color:#0a1a12;">Recent scans</h4>
+        <div class="card" style="display:flex;gap:12px;margin-top:8px;font-weight:600;"><i class="fas fa-recycle" style="color:#40916C;"></i> Banana peel - Wet (2 min ago)</div>
+        <div class="card" style="display:flex;gap:12px;margin-top:8px;font-weight:600;"><i class="fas fa-recycle" style="color:#40916C;"></i> Newspaper - Dry (15 min ago)</div>
+        <div class="card" style="display:flex;gap:12px;margin-top:8px;font-weight:600;"><i class="fas fa-recycle" style="color:#40916C;"></i> Battery - Hazardous (1 hour ago)</div>
+      </div>
+      <div class="card" style="margin-top:20px;background:rgba(255,255,255,0.85);">
+        <h4 style="color:#0a1a12;"><i class="fas fa-lightbulb" style="color:#40916C;"></i> Tips for best results</h4>
+        <ul style="margin-left:20px;font-weight:500;"><li>Use good lighting</li><li>Single item in frame</li><li>Clear background</li></ul>
+      </div>
+      <p style="margin-top:20px;font-style:italic;color:#2d5a44;background:rgba(255,255,255,0.8);padding:12px;border-radius:12px;font-weight:600;">* Simulation demo — no real ML backend. This is a demonstration of the feature.</p>
+    </div>
+  </div>
+
+  <!-- BINS PAGE -->
+  <div class="page" id="page-bins">
+    <div class="container">
+      <h1 style="color:#0a1a12;font-size:2.8rem;text-align:center;margin-bottom:40px;">Nearby Recycle Bins</h1>
+      <div class="map-placeholder"><i class="fas fa-map-marked-alt" style="font-size:3rem;margin-right:12px;"></i> Interactive map (mock - showing nearby bins)</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0;">
+        <button class="btn-outline btn" style="padding:8px 18px;font-weight:700;" onclick="showToast('Filter: All')"><i class="fas fa-sliders-h"></i> All</button>
+        <button class="btn-outline btn" style="padding:8px 18px;font-weight:700;" onclick="showToast('Filter: Open now')"><i class="fas fa-clock"></i> Open now</button>
+        <button class="btn-outline btn" style="padding:8px 18px;font-weight:700;" onclick="showToast('Filter: Within 1km')"><i class="fas fa-route"></i> Within 1km</button>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h4 style="color:#0a1a12;">🌳 Central Park center</h4><p style="font-weight:600;">0.4 km · E-waste/Dry · Open 8am-8pm</p><button class="btn" style="padding:6px 16px;" onclick="showToast('📍 Directions to Central Park')"><i class="fas fa-directions"></i> Directions</button></div>
+        <div class="card"><h4 style="color:#0a1a12;">🛒 Green Market</h4><p style="font-weight:600;">1.2 km · Wet/Hazardous · Open 7am-6pm</p><button class="btn" style="padding:6px 16px;" onclick="showToast('📍 Directions to Green Market')"><i class="fas fa-directions"></i> Directions</button></div>
+        <div class="card"><h4 style="color:#0a1a12;">🏢 Tech Park</h4><p style="font-weight:600;">2.0 km · E-waste · Open 9am-5pm</p><button class="btn" style="padding:6px 16px;" onclick="showToast('📍 Directions to Tech Park')"><i class="fas fa-directions"></i> Directions</button></div>
+      </div>
+      <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn" onclick="showToast('✅ Report submitted! Thanks for helping keep our bins clean.')"><i class="fas fa-exclamation-triangle"></i> Report a full bin</button>
+        <button class="btn-outline btn" onclick="showToast('✅ Request submitted! We\'ll review and consider adding a new bin.')"><i class="fas fa-plus"></i> Request new bin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH PAGE -->
+  <div class="page" id="page-auth">
+    <div class="container">
+      <div class="auth-split">
+        <div style="text-align:center;">
+          <div style="background:rgba(64,145,108,0.12);padding:40px;border-radius:60px;display:inline-block;backdrop-filter:blur(4px);">
+            <i class="fas fa-seedling" style="font-size:5rem;color:#1B4332;"></i>
+          </div>
+          <h3 style="margin-top:20px;color:#0a1a12;">"Small acts, big impact"</h3>
+          <p style="color:#1B4332;font-weight:600;">Join 3,200+ users making a difference</p>
+        </div>
+        <div class="auth-form">
+          <h2 id="authTitle" style="color:#0a1a12;">Welcome back</h2>
+          <div class="tab-switch">
+            <span class="active" data-tab="login" onclick="switchAuthTab('login')">Login</span>
+            <span data-tab="signup" onclick="switchAuthTab('signup')">Sign Up</span>
+          </div>
+          <div id="loginForm">
+            <div class="form-group"><input placeholder="Email" type="email"></div>
+            <div class="form-group"><input placeholder="Password" type="password"></div>
+            <div style="display:flex;justify-content:space-between;margin:12px 0;font-weight:600;color:#1A1A1A;">
+              <label><input type="checkbox"> Remember me</label>
+              <a href="#" style="color:#40916C;font-weight:700;">Forgot?</a>
+            </div>
+            <button class="btn" style="width:100%;" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <div style="text-align:center;margin:12px 0;font-weight:600;color:#1A1A1A;">or continue with</div>
+            <div style="display:flex;gap:12px;justify-content:center;">
+              <i class="fab fa-google" style="font-size:2rem;color:#555;cursor:pointer;" onclick="showToast('Google sign-in (simulated)')"></i>
+              <i class="fab fa-facebook" style="font-size:2rem;color:#555;cursor:pointer;" onclick="showToast('Facebook sign-in (simulated)')"></i>
+            </div>
+          </div>
+          <div id="signupForm" style="display:none;">
+            <div class="form-group"><input placeholder="Full Name"></div>
+            <div class="form-group"><input placeholder="Email" type="email"></div>
+            <div class="form-group"><input placeholder="Password" type="password"></div>
+            <div class="form-group"><input placeholder="Confirm Password" type="password"></div>
+            <div class="form-group"><input placeholder="City / Location"></div>
+            <div style="margin:12px 0;font-weight:600;color:#1A1A1A;"><label><input type="checkbox"> I agree to the Terms & Conditions</label></div>
+            <button class="btn" style="width:100%;" onclick="handleSignup()"><i class="fas fa-user-plus"></i> Create Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:white;font-size:1.6rem;cursor:default;"><i class="fas fa-leaf"></i> EcoSort</div>
+        <p style="margin:12px 0 20px;max-width:280px;">Empowering communities to sort waste right, reduce pollution, and build a sustainable future.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><ul><li><a href="#" onclick="navigateTo('home')">Home</a></li><li><a href="#" onclick="navigateTo('guide')">Waste Guide</a></li><li><a href="#" onclick="navigateTo('rewards')">Rewards</a></li><li><a href="#" onclick="navigateTo('scanner')">AI Scanner</a></li><li><a href="#" onclick="navigateTo('bins')">Find Bins</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#">About EcoSort</a></li><li><a href="#">FAQs</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+      <div><h4>Stay Green with EcoSort</h4><p style="font-size:0.9rem;">Get eco-tips and waste segregation updates.</p><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><input placeholder="Your email" style="padding:10px 16px;border-radius:40px;border:none;flex:1;background:#2d5a44;color:white;min-width:150px;"><button style="background:#40916C;border:none;padding:10px 18px;border-radius:40px;color:white;font-weight:700;cursor:pointer;" onclick="showToast('✅ Subscribed! Thanks for joining.')">Subscribe</button></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 EcoSort. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING ECOBOT ===== -->
+<button class="ecobot" id="ecobotBtn"><i class="fas fa-comment"></i> Ask EcoBot</button>
+<div class="toast" id="toast">🌱 Thanks for being eco-conscious!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
